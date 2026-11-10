@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_container
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: event_sourcing_account_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - account-net
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_container
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
+    networks:
+      - account-net
+
+  axon-server:
+    image: axoniq/axonserver:latest
+    container_name: axonserver_container
+    ports:
+      - "8024:8024"
+      - "8124:8124"
+    networks:
+      - account-net
+
+volumes:
+  postgres_data:
+
+networks:
+  account-net:
+    driver: bridge
