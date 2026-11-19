@@ -11,7 +11,19 @@
     <groupId>com.example</groupId>
     <artifactId>demo-event-sourcing-cqrs-axon</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>demo-event-sourcing-cqrs-axon</name>
+    <name>CQRS et Event Sourcing - MUSTAPHA AARAB</name>
+    <description>Activité Pratique N°4 : adaptation pédagogique par MUSTAPHA AARAB</description>
+    <url>https://github.com/mustapha005/Activit-Pratique-N-4---CQRS-et-Event-Sourcing-avec-AXON-et-Spring-Cloud</url>
+    <developers>
+        <developer>
+            <id>mustapha005</id>
+            <name>MUSTAPHA AARAB</name>
+            <url>https://github.com/mustapha005</url>
+            <roles>
+                <role>Adaptation et maintenance de ce dépôt</role>
+            </roles>
+        </developer>
+    </developers>
     <properties>
         <java.version>21</java.version>
         <lombok.version>1.18.42</lombok.version>
@@ -35,8 +47,7 @@
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
-        <!-- Axon Server est désactivé via application.properties
-             (axon.axonserver.enabled=false). Pour l'étape 7, voir README. -->
+        <!-- Axon Server est configuré dans application.properties (gRPC : 8124). -->
         <dependency>
             <groupId>org.axonframework</groupId>
             <artifactId>axon-spring-boot-starter</artifactId>
